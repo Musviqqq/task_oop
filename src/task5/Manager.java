@@ -1,3 +1,5 @@
+package task5;
+
 public class Manager extends Employee{
 
     public Manager(String name,double salary,double bonus){

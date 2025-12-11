@@ -1,3 +1,5 @@
+package task3;
+
 public class Square extends Shape{
     private double side;
     public Square(double side) {

@@ -1,3 +1,5 @@
+package task5;
+
 public class Employee {
     private String name;
     private double salary;
