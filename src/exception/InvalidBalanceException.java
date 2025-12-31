@@ -1,4 +1,7 @@
 package exception;
 
-public class InvalidBalanceException {
+public class InvalidBalanceException extends RuntimeException {
+    public InvalidBalanceException(String message) {
+        super(message);
+    }
 }
