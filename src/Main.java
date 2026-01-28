@@ -1,82 +1,46 @@
-import exception.BankOperationException;
-import exception.InvalidAgeException;
-import exception.InvalidBalanceException;
 
-import java.sql.SQLException;
-import java.sql.SQLOutput;
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.Scanner;
+import enums.Gender;
+import map.Citizen;
+import map.CitizenOperations;
+
+import java.io.*;
+import java.nio.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.lang.*;
+
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
 
-       // Task1
-       ExceptionsTasks.divideByZero();
+        CitizenOperations citizenOperations = new CitizenOperations();
 
-        // Task2
-        ExceptionsTasks.arraysOutOfRange();
-
-        // Task3
-        ExceptionsTasks.numberFormat();
-
-        // Task4
-        ExceptionsTasks.singleCatctBlock();
-
-        // Task5
-        ExceptionsTasks.multiCatctBlock();
-
-        // Task6
-        ExceptionsTasks.finallyBlockPractice();
-
-        // Task7
-        ExceptionsTasks.inputValidation();
+        citizenOperations.addCitizen();
+        Citizen citizen=new Citizen("1","MKk",22, Gender.MALE);
 
 
-        // Task8
-        ExceptionsTasks.customException();
+        String xml= """
+                <?xml version="1.0"?>
+                <fin>%s</fin>
+                <name>%s</name>
+                <age>%s</age>
+                <gender>%s</gender>
+                """.formatted(citizen.getFin(),citizen.getName(),citizen.getAge(),citizen.getGender());
+        ObjectOutputStream oos= new ObjectOutputStream(new FileOutputStream("tasks.xml"));
+        oos.writeObject(citizenOperations);
+        oos.writeObject(xml.getBytes(StandardCharsets.UTF_8));
 
 
-        // Task9
-        ExceptionsTasks.method1();
-
-        // Task10
+        ObjectInputStream ois= null;
         try {
-            ExceptionsTasks.connectToDatabase(false);
+            ois = new ObjectInputStream(new FileInputStream("tasks.xml"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-        catch (SQLException e){
-            System.out.print("Exception handled in main: " +e.getMessage());
-        }
+        ois.readAllBytes();
+        ois.close();
 
-
-        // Task11
-        BankAccount bankAccount=new BankAccount(1000);
-        try {
-            bankAccount.withdraw(1500);
-        }
-        catch (InvalidBalanceException e) {
-            System.out.println("Exception occured:"+e.getMessage());
-        }
-
-
-        // Task12
-        BankOperations bank=new BankOperations(1000);
-        try{
-            bank.checkPin();
-            bank.withDraw(100);
-            bank.withDraw(500);
-            bank.withDraw(400);
-        }
-        catch (BankOperationException e){
-            System.err.println(e.code);
-
-        }
-
-
-
-        // Task13
-        ExceptionsTasks.exceptionLogging();
-
-
+        ClassLoader classLoader = Main.class.getClassLoader();
+        System.out.println(classLoader.getResource("tasks.xml"));
     }
 }
